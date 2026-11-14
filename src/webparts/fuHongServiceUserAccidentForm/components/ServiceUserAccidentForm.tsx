@@ -48,6 +48,7 @@ import { getQueryParameterString } from '../../../utils/UrlQueryHelper';
 import 'bootstrap/dist/css/bootstrap.css';
 import arraySort from 'array-sort';
 import { toPeoplePickerContext } from "../../../utils/PeoplePickerContext";
+import { getSptTitle } from "../../../utils/SptTitle";
 if (document.getElementById('workbenchPageContent') != null) {
     document.getElementById('workbenchPageContent').style.maxWidth = '1920px';
 }
@@ -57,6 +58,7 @@ if (document.querySelector('.CanvasZone') != null) {
 }
 
 export default function ServiceUserAccidentForm({ context, currentUserRole, formData, formSubmittedHandler, isPrintMode, siteCollectionUrl, permissionList, serviceUserAccidentWorkflow, print, cmsUserWorkflow, cmsUserInformationWorkflow, cmsUserInformationIdWorkflow, skipApproval }: IServiceUserAccidentFormProps) {
+    const sptTitle = getSptTitle(formData && formData.Created);
     const type: string = getQueryParameterString("type");
     const [formStatus, setFormStatus] = useState("");
     const [formStage, setFormStage] = useState("");
@@ -698,7 +700,7 @@ export default function ServiceUserAccidentForm({ context, currentUserRole, form
         } else {
             //error implementation
             error["SPTId"] = true;
-            msg += "請填寫復康服務經理\n";
+            msg += `請填寫${sptTitle}\n`;
         }
 
 
@@ -2992,13 +2994,13 @@ export default function ServiceUserAccidentForm({ context, currentUserRole, form
                 <section className="mb-5">
                     <div className="form-row mb-2">
                         <div className="col-12 font-weight-bold mb-2">
-                            <span className={`${styles.fieldTitle} ${styles.fillIn}`}>[此欄由復康服務經理填寫]</span>
+                            <span className={`${styles.fieldTitle} ${styles.fillIn}`}>[此欄由{sptTitle}填寫]</span>
                         </div>
                     </div>
 
                     <div className="form-row mb-2">
                         {/* 復康服務經理姓名 */}
-                        <label className={`col-12 col-xl-2 col-form-label ${styles.fieldTitle} pt-xl-0 pr-xl-0`}>復康服務經理姓名</label>
+                        <label className={`col-12 col-xl-2 col-form-label ${styles.fieldTitle} pt-xl-0 pr-xl-0`}>{sptTitle}姓名</label>
                         <div className="col-12 col-xl-4">
                             {/* <PeoplePicker
                                 context={toPeoplePickerContext(context)}
@@ -3031,7 +3033,7 @@ export default function ServiceUserAccidentForm({ context, currentUserRole, form
 
                     <div className="form-row mb-2">
                         {/* 評語 */}
-                        <label className={`col-12 col-xl-2 col-form-label ${styles.fieldTitle} pt-xl-0 pr-xl-0`}>復康服務經理評語</label>
+                        <label className={`col-12 col-xl-2 col-form-label ${styles.fieldTitle} pt-xl-0 pr-xl-0`}>{sptTitle}評語</label>
                         <div className="col">
                             <AutosizeTextarea className="form-control" value={sptComment} onChange={(event) => setSptComment(event.target.value)} disabled={type=='cms' ||!pendingSptApproveForSPT(CURRENT_USER.email, currentUserRole, formStatus, formStage, sPhysicalTherapyEmail)} />
                         </div>

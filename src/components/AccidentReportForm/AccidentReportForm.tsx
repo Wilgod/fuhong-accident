@@ -21,6 +21,7 @@ import { getQueryParameterString } from '../../utils/UrlQueryHelper';
 import StyledDropzone from "../../components/Dropzone/Dropzone";
 import { attachmentsFilesFormatParser } from '../../utils/FilesParser';
 import { toPeoplePickerContext } from "../../utils/PeoplePickerContext";
+import { getSptTitle } from "../../utils/SptTitle";
 const formTypeParser = (formType: string, additonalString: string) => {
     switch (formType) {
         case "SERVICE_USER":
@@ -40,6 +41,7 @@ interface UserInfo {
 	name: string;
 }
 export default function AccidentFollowUpRepotForm({ context, styles, formType, parentFormData, currentUserRole, formSubmittedHandler, isPrintMode, formTwentyData, workflow, serviceUnitList, print }: IAccidentFollowUpRepotFormProps) {
+    const sptTitle = getSptTitle(parentFormData && parentFormData.Created);
     const type: string = getQueryParameterString("type");
     const [formStatus, setFormStatus] = useState("");
     const [formStage, setFormStage] = useState("");
@@ -286,7 +288,7 @@ export default function AccidentFollowUpRepotForm({ context, styles, formType, p
 
                                 postLog({
                                     AccidentTime: parentFormData.AccidentTime,
-                                    Action: "提交至復康服務經理",
+                                    Action: `提交至${sptTitle}`,
                                     CaseNumber: parentFormData.CaseNumber,
                                     FormType: "SUI",
                                     RecordId: parentFormData.Id,
@@ -302,7 +304,7 @@ export default function AccidentFollowUpRepotForm({ context, styles, formType, p
 
                                 postLog({
                                     AccidentTime: parentFormData.AccidentTime,
-                                    Action: "提交至復康服務經理",
+                                    Action: `提交至${sptTitle}`,
                                     CaseNumber: parentFormData.CaseNumber,
                                     FormType: "PUI",
                                     RecordId: parentFormData.Id,
@@ -398,7 +400,7 @@ export default function AccidentFollowUpRepotForm({ context, styles, formType, p
 
                                 postLog({
                                     AccidentTime: parentFormData.AccidentTime,
-                                    Action: "復康服務經理批准",
+                                    Action: `${sptTitle}批准`,
                                     CaseNumber: parentFormData.CaseNumber,
                                     FormType: "SUI",
                                     RecordId: parentFormData.Id,
@@ -414,7 +416,7 @@ export default function AccidentFollowUpRepotForm({ context, styles, formType, p
 
                                 postLog({
                                     AccidentTime: parentFormData.AccidentTime,
-                                    Action: "復康服務經理批准",
+                                    Action: `${sptTitle}批准`,
                                     CaseNumber: parentFormData.CaseNumber,
                                     FormType: "PUI",
                                     RecordId: parentFormData.Id,
@@ -457,7 +459,7 @@ export default function AccidentFollowUpRepotForm({ context, styles, formType, p
                             notifyServiceUserAccidentReject(context, parentFormData.Id, 2, workflow);
                             postLog({
                                 AccidentTime: parentFormData.AccidentTime,
-                                Action: "復康服務經理拒絕",
+                                Action: `${sptTitle}拒絕`,
                                 CaseNumber: parentFormData.CaseNumber,
                                 FormType: "SUI",
                                 RecordId: parentFormData.Id,
@@ -472,7 +474,7 @@ export default function AccidentFollowUpRepotForm({ context, styles, formType, p
                             notifyOutsiderAccidentReject(context, parentFormData.Id, 2, workflow);
                             postLog({
                                 AccidentTime: parentFormData.AccidentTime,
-                                Action: "復康服務經理拒絕",
+                                Action: `${sptTitle}拒絕`,
                                 CaseNumber: parentFormData.CaseNumber,
                                 FormType: "PUI",
                                 RecordId: parentFormData.Id,
@@ -993,13 +995,13 @@ export default function AccidentFollowUpRepotForm({ context, styles, formType, p
                 <section className="mb-5">
                     <div className="form-row mb-2">
                         <div className="col-12 font-weight-bold mb-2">
-                            <span className={`${styles.fieldTitle} ${styles.fillIn}`}>[此欄由復康服務經理填寫]</span>
+                            <span className={`${styles.fieldTitle} ${styles.fillIn}`}>[此欄由{sptTitle}填寫]</span>
                         </div>
                     </div>
 
                     <div className="form-row mb-2">
                         {/* 復康服務經理姓名*/}
-                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>復康服務經理姓名</label>
+                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>{sptTitle}姓名</label>
                         <div className="col-12 col-md-4">
                             {/* <PeoplePicker
                                 context={toPeoplePickerContext(context)}
@@ -1012,7 +1014,7 @@ export default function AccidentFollowUpRepotForm({ context, styles, formType, p
                                 showHiddenInUI={false}
                                 defaultSelectedUsers={SPT && [SPT.mail]} /> */}
                             {/* <select className="form-control" value={sPhysicalTherapyEmail} onChange={(event) => setSPhysicalTherapyEmail(event.target.value)}>
-                                <option>請選擇復康服務經理</option>
+                                <option>請選擇{sptTitle}</option>
                                 {
                                     sptList.map((spt) => {
                                         return <option value={spt.mail}>{spt.displayName}</option>
@@ -1028,7 +1030,7 @@ export default function AccidentFollowUpRepotForm({ context, styles, formType, p
                         </div>
                     </div>
                     <div className="form-row mb-2">
-                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>復康服務經理建議</label>
+                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>{sptTitle}建議</label>
                         <div className="col">
                             <AutosizeTextarea className="form-control" name="sptComment" value={sptComment} onChange={(event) => setSptComment(event.target.value)} disabled={type=='cms' ||!stageTwoPendingSptApprove(CURRENT_USER.email, currentUserRole, formStatus, formStage, formTwentyData)} />
                         </div>

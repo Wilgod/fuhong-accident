@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { getAllIncidentFollowUpFormWithClosed, getAllAccidentFollowUpForm, getAllAccidentReportForm, getAllOtherIncidentReportWithClosed, getAllOutsiderAccidentWithClosed, getAllServiceUserAccidentWithClosed, getAllSpecialIncidentReportAllowanceWithClosed, getAllSpecialIncidentReportLicenseWithClosed } from "../api/FetchFuHongList";
 import { getAllServiceUnit } from "../api/FetchUser";
+import { getSptTitle } from "../utils/SptTitle";
 export interface ISearchCriteria {
     startDate: Date;
     endDate: Date;
@@ -75,7 +76,7 @@ export default function useFetchAllForms(spId: number, serviceUnitList:any,scree
                 } else if (item['Status'] === "PENDING_SD_APPROVE") {
                     item['StatusTC'] = '尚待服務總監批核';
                 } else if (item['Status'] === "PENDING_SPT_APPROVE") {
-                    item['StatusTC'] = '尚待復康服務經理批核';
+                    item['StatusTC'] = `尚待${getSptTitle(item.Created)}批核`;
                 } else if (item['Status'] === "PENDING_INVESTIGATE") {
                     item['StatusTC'] = '尚待調查員填表';
                 } else if (item['Status'] === "CLOSED") {
@@ -133,7 +134,7 @@ export default function useFetchAllForms(spId: number, serviceUnitList:any,scree
                 } else if (item['Status'] === "PENDING_SD_APPROVE") {
                     item['StatusTC'] = '尚待服務總監批核';
                 } else if (item['Status'] === "PENDING_SPT_APPROVE") {
-                    item['StatusTC'] = '尚待復康服務經理批核';
+                    item['StatusTC'] = `尚待${getSptTitle(item.Created)}批核`;
                 } else if (item['Status'] === "PENDING_INVESTIGATE") {
                     item['StatusTC'] = '尚待調查員填表';
                 } else if (item['Status'] === "CLOSED") {
@@ -188,7 +189,7 @@ export default function useFetchAllForms(spId: number, serviceUnitList:any,scree
                 } else if (item['Status'] === "PENDING_SD_APPROVE") {
                     item['StatusTC'] = '尚待服務總監批核';
                 } else if (item['Status'] === "PENDING_SPT_APPROVE") {
-                    item['StatusTC'] = '尚待復康服務經理批核';
+                    item['StatusTC'] = `尚待${getSptTitle(item.Created)}批核`;
                 } else if (item['Status'] === "PENDING_INVESTIGATE") {
                     item['StatusTC'] = '尚待調查員填表';
                 } else if (item['Status'] === "CLOSED") {
@@ -240,7 +241,7 @@ export default function useFetchAllForms(spId: number, serviceUnitList:any,scree
                 } else if (item['Status'] === "PENDING_SD_APPROVE") {
                     item['StatusTC'] = '尚待服務總監批核';
                 } else if (item['Status'] === "PENDING_SPT_APPROVE") {
-                    item['StatusTC'] = '尚待復康服務經理批核';
+                    item['StatusTC'] = `尚待${getSptTitle(item.Created)}批核`;
                 } else if (item['Status'] === "PENDING_INVESTIGATE") {
                     item['StatusTC'] = '尚待調查員填表';
                 } else if (item['Status'] === "CLOSED") {
@@ -294,7 +295,7 @@ export default function useFetchAllForms(spId: number, serviceUnitList:any,scree
                 } else if (item['Status'] === "PENDING_SD_APPROVE") {
                     item['StatusTC'] = '尚待服務總監批核';
                 } else if (item['Status'] === "PENDING_SPT_APPROVE") {
-                    item['StatusTC'] = '尚待復康服務經理批核';
+                    item['StatusTC'] = `尚待${getSptTitle(item.Created)}批核`;
                 } else if (item['Status'] === "PENDING_INVESTIGATE") {
                     item['StatusTC'] = '尚待調查員填表';
                 } else if (item['Status'] === "CLOSED") {

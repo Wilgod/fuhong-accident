@@ -12,6 +12,7 @@ import { JSONParser } from '@pnp/pnpjs';
 import * as moment from 'moment';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import * as fontawesome from '@fortawesome/free-solid-svg-icons';
+import { getSptTitle } from "../../utils/SptTitle";
 import './ServiceUserAccidentFormPrint.css';
 interface IServiceUserAccidentFormPrintProps {
     index: number;
@@ -26,6 +27,7 @@ interface IServiceUserAccidentFormPrintProps {
 }
 
 export default function ServiceUserAccidentFormPrint({ index,  formData, formTwentyData, formTwentyOneDataPrint, formTwentyOneDataSelected, siteCollectionUrl, permissionList, serviceUnitList, backToForm}: IServiceUserAccidentFormPrintProps ) {
+    const sptTitle = getSptTitle(formData && formData.Created);
     console.log('index :', index);
     let EstimatedPart2CompletionDate = null;
     if (formData != null && formData.SubmitDate != null) {
@@ -887,7 +889,7 @@ return <>
                 </div>
                 <div className="form-row mb-3" style={{fontSize:'18px'}}>
                     <div className={`col-12`} style={{marginTop:'20px'}}>
-                    此欄由復康服務經理填寫
+                    此欄由{sptTitle}填寫
                     </div>
                     <div className={`col-12`}>
                         <table style={{width:'950px'}}>
@@ -920,7 +922,7 @@ return <>
                         <table style={{width:'950px'}}>
                             <tr>
                                 <td style={{width:'250px'}}>
-                                復康服務經理姓名
+                                {sptTitle}姓名
                                 </td>
                                 <td style={{borderBottom:'1px solid',width:'250px'}}>
                                 {formData != null && formData.SPT != null && formData.SPT.Title}
@@ -1259,7 +1261,7 @@ return <>
                         </table>
                     </div>
                     <div className={`col-12`}>
-                    復康服務經理建議
+                    {sptTitle}建議
                     </div>
                     <div className={`col-12`}>
                         <table style={{width:'780px'}}>
@@ -1274,7 +1276,7 @@ return <>
                         <table  style={{width:'780px',margin:'20px 0 20px'}}>
                             <tr>
                                 <td  style={{width:'180px'}}>
-                                復康服務經理簽署
+                                {sptTitle}簽署
                                 </td>
                                 <td style={{width:'250px', borderBottom:'1px solid'}}>
                                 {formTwentyData != null && formTwentyData.SPT.Title != null ? formTwentyData.SPT.Title : ''}

@@ -39,6 +39,7 @@ import { Modal } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import * as fontawesome from '@fortawesome/free-solid-svg-icons';
 import { toPeoplePickerContext } from "../../../utils/PeoplePickerContext";
+import { getSptTitle } from "../../../utils/SptTitle";
 if (document.getElementById('workbenchPageContent') != null) {
     document.getElementById('workbenchPageContent').style.maxWidth = 'none';
 }
@@ -60,6 +61,7 @@ interface IOutsidersAccidentFormProps {
 }
 
 export default function OutsidersAccidentForm({ context, formSubmittedHandler, currentUserRole, formData, isPrintMode, siteCollectionUrl, permissionList, workflow, print, skipApproval }: IOutsidersAccidentFormProps) {
+    const sptTitle = getSptTitle(formData && formData.Created);
     const [error, setError] = useState<IErrorFields>();
     const [formStatus, setFormStatus] = useState("");
     const [formStage, setFormStage] = useState("");
@@ -419,7 +421,7 @@ export default function OutsidersAccidentForm({ context, formSubmittedHandler, c
         } else {
             //error implementation
             error["spt"] = true;
-            msg += "請填寫復康服務經理\n";
+            msg += `請填寫${sptTitle}\n`;
         }
 
         if ((currentUserRole === Role.SERVICE_MANAGER && status === "SUBMIT") || skipApproval) {
@@ -1917,13 +1919,13 @@ export default function OutsidersAccidentForm({ context, formSubmittedHandler, c
                 <section className="mb-4">
                     <div className="form-row mb-2">
                         <div className="col-12 font-weight-bold mb-2">
-                            <span className={`${styles.fieldTitle} ${styles.fillIn}`}>[此欄由復康服務經理填寫]</span>
+                            <span className={`${styles.fieldTitle} ${styles.fillIn}`}>[此欄由{sptTitle}填寫]</span>
                         </div>
                     </div>
 
                     <div className="form-row mb-2">
                         {/* 復康服務經理姓名 */}
-                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>復康服務經理姓名</label>
+                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>{sptTitle}姓名</label>
                         <div className="col-12 col-md-4">
                             <select className={`custom-select  `} value={sPhysicalTherapyEmail} onChange={(event) => setSPhysicalTherapyEmail(event.target.value)}
                                 disabled={!pendingSmApprove(CURRENT_USER.email, currentUserRole, formStatus, formStage, smInfo) && !formInitial(currentUserRole, formStatus) && !pendingSptApproveForSPT(CURRENT_USER.email, currentUserRole, formStatus, formStage, sPhysicalTherapyEmail)}>
@@ -1944,7 +1946,7 @@ export default function OutsidersAccidentForm({ context, formSubmittedHandler, c
 
                     <div className="form-row mb-2">
                         {/* 評語 */}
-                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>復康服務經理評語</label>
+                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>{sptTitle}評語</label>
                         <div className="col">
                             <AutosizeTextarea className="form-control" value={sptComment} onChange={(event) => setSptComment(event.target.value)} disabled={!pendingSptApproveForSPT(CURRENT_USER.email, currentUserRole, formStatus, formStage, sPhysicalTherapyEmail)} />
                         </div>

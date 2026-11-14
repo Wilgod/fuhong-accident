@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { getOtherIncidentReportBySPId, getOutsiderAccidentBySPId, getServiceUserAccidentBySPId, getSpecialIncidentReportAllowanceBySPId, getSpecialIncidentReportLicenseBySPId } from "../api/FetchFuHongList";
 import {getAllServiceUserAccident, getAllAccidentReportForm,  getAllAccidentFollowUpForm,getAllIncidentFollowUpForm,getAllSMSDMapping} from '../api/FetchFuHongList';
+import { getSptTitle } from "../utils/SptTitle";
 export default function useFetchUserJob(spId: number,permissionList:any[], siteCollectionUrl:any) {
     const [result, setResult] = useState([]);
 
@@ -45,7 +46,7 @@ export default function useFetchUserJob(spId: number,permissionList:any[], siteC
             } else if (sa.Status === "PENDING_SD_APPROVE") {
                 sa['StatusTC'] = '尚待服務總監批核';
             } else if (sa.Status === "PENDING_SPT_APPROVE") {
-                sa['StatusTC'] = '尚待復康服務經理批核';
+                sa['StatusTC'] = `尚待${getSptTitle(sa.Created)}批核`;
             } else if (sa.Status === "PENDING_INVESTIGATE") {
                 sa['StatusTC'] = '尚待調查員填表';
             } else if (sa.Status === "DRAFT") {
@@ -104,7 +105,7 @@ export default function useFetchUserJob(spId: number,permissionList:any[], siteC
             } else if (oa.Status === "PENDING_SD_APPROVE") {
                 oa['StatusTC'] = '尚待服務總監批核';
             } else if (oa.Status === "PENDING_SPT_APPROVE") {
-                oa['StatusTC'] = '尚待復康服務經理批核';
+                oa['StatusTC'] = `尚待${getSptTitle(oa.Created)}批核`;
             } else if (oa.Status === "PENDING_INVESTIGATE") {
                 oa['StatusTC'] = '尚待調查員填表';
             } else if (oa.Status === "DRAFT") {

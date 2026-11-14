@@ -22,6 +22,7 @@ import { notifyOutsiderAccident, notifyServiceUserAccident, notifyServiceUserAcc
 import { getQueryParameterString } from '../../utils/UrlQueryHelper';
 import { postLog } from '../../api/LogHelper';
 import { toPeoplePickerContext } from "../../utils/PeoplePickerContext";
+import { getSptTitle } from "../../utils/SptTitle";
 const formTypeParser = (formType: string, additonalString: string) => {
     switch (formType) {
         case "SERVICE_USER":
@@ -42,6 +43,7 @@ interface UserInfo {
 	name: string;
 }
 export default function AccidentFollowUpForm({ context, formType, styles, currentUserRole, parentFormData, formSubmittedHandler, isPrintMode, siteCollectionUrl, permissionList, formTwentyData, formTwentyOneData, workflow, changeFormTwentyOneDataSelected, serviceUnitList, print }: IAccidentFollowUpFormProps) {
+    const sptTitle = getSptTitle(parentFormData && parentFormData.Created);
     const type: string = getQueryParameterString("type");
     const [smDate, setSmDate] = useState(null); // 高級服務經理
     const [sdDate, setSdDate] = useState(null); // 服務總監
@@ -986,12 +988,12 @@ export default function AccidentFollowUpForm({ context, formType, styles, curren
                 <section className="mb-3">
                     <div className="form-row mb-2">
                         <div className="col-12 font-weight-bold mb-2">
-                            <span className={`${styles.fieldTitle} ${styles.fillIn}`}>[此欄由復康服務經理填寫]</span>
+                            <span className={`${styles.fieldTitle} ${styles.fillIn}`}>[此欄由{sptTitle}填寫]</span>
                         </div>
                     </div>
                     <div className="form-row mb-2">
                         {/* 復康服務經理姓名 */}
-                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>復康服務經理姓名</label>
+                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>{sptTitle}姓名</label>
                         <div className="col-12 col-md-4">
                             {/* <PeoplePicker
                                 context={toPeoplePickerContext(context)}
@@ -1003,7 +1005,7 @@ export default function AccidentFollowUpForm({ context, formType, styles, curren
                                 defaultSelectedUsers={sptAD && [sptAD.mail]}
                             /> */}
                             {/* <select className="form-control" value={sPhysicalTherapyEmail} onChange={(event) => setSPhysicalTherapyEmail(event.target.value)}>
-                                <option>請選擇復康服務經理</option>
+                                <option>請選擇{sptTitle}</option>
                                 {
                                     sptList.map((spt) => {
                                         return <option value={spt.mail}>{spt.displayName}</option>
@@ -1021,7 +1023,7 @@ export default function AccidentFollowUpForm({ context, formType, styles, curren
                     </div>
                     <div className="form-row mb-2">
                         {/* 評語 */}
-                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>復康服務經理評語</label>
+                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>{sptTitle}評語</label>
                         <div className="col">
                             <AutosizeTextarea className="form-control" name="sptComment" onChange={(event) => setSptComment(event.target.value)} value={sptComment} disabled={type=='cms' ||!stageThreePendingSdApproveForSpt(CURRENT_USER.email, currentUserRole, formStatus, formStage, formTwentyOneData, accidentFollowUpFormList, selectedAccidentFollowUpFormId)} />
                         </div>

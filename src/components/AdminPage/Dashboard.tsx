@@ -18,6 +18,7 @@ import { updateAccidentReportFormById, updateServiceUserAccidentById, updateAcci
 import { notifyUpdate, notifyInvestigatorUpdate } from '../../api/Notification';
 import useUserInfoAD from '../../hooks/useUserInfoAD';
 import { toPeoplePickerContext } from "../../utils/PeoplePickerContext";
+import { getSptTitle } from "../../utils/SptTitle";
 interface IDashboard {
     item: any;
     index:number;
@@ -45,6 +46,7 @@ const customStyles = {
     }
   };
 export default function Dashboard({ context, siteCollectionUrl, type, serviceUnit, item,index, position,getAllData, workflow }: IDashboard) {
+    const sptTitle = getSptTitle();
     const [investigator, setInvestigator, investigatorPickerInfo] = useUserInfoAD();
     const column = [
         {
@@ -76,7 +78,7 @@ export default function Dashboard({ context, siteCollectionUrl, type, serviceUni
         },
         {
             dataField: 'CurrentSPT',
-            text: '復康服務經理姓名',
+            text: `${sptTitle}姓名`,
             formatter: sptFormatter.bind(this)
         }
     ]
@@ -372,7 +374,7 @@ export default function Dashboard({ context, siteCollectionUrl, type, serviceUni
                   <div style={{ marginTop: '15px', overflowX: 'hidden' }}>
                       {position == 'SM' && '更改高級服務經理'}
                       {position == 'SD' && '更改服務總監'}
-                      {position == 'SPT' && '更改復康服務經理'}
+                      {position == 'SPT' && `更改${sptTitle}`}
                       {position == 'Investigator' && '更改調查員'}
                   </div>
                   <div className="form-row mb-2">

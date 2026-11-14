@@ -11,6 +11,7 @@ import { WebPartContext } from '@microsoft/sp-webpart-base';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import * as fontawesome from '@fortawesome/free-solid-svg-icons';
 import Dashboard from './Dashboard';
+import { getSptTitle } from "../../utils/SptTitle";
 interface IAdmin {
     context: WebPartContext;
     siteCollectionUrl:string;
@@ -19,6 +20,7 @@ interface IAdmin {
 
 
 export default function Admin({ context,siteCollectionUrl }: IAdmin) {
+    const sptTitle = getSptTitle();
     const [serviceUserAccident, setServiceUserAccident] = useState([]);
     const [outsiderAccident, setOutsiderAccident] = useState([]);
     const [otherIncidentReport, setOtherIncidentReport] = useState([]);
@@ -601,8 +603,8 @@ export default function Admin({ context,siteCollectionUrl }: IAdmin) {
                         }
 
                         <div style={{cursor:'pointer', paddingLeft:'40px'}} className="col-sm-12" onClick={() => showGroupBySPT(item,index,'ServiceUser')}>
-                            {!item.displaySPT && <span><span style={{paddingRight:'5px'}}><FontAwesomeIcon icon={fontawesome["faChevronRight"]} color="black" size="1x"/></span><span>復康服務經理&nbsp;</span></span>}
-                            {item.displaySPT && <span><span style={{paddingRight:'5px'}}><FontAwesomeIcon icon={fontawesome["faChevronDown"]} color="black" size="1x"/></span><span>復康服務經理&nbsp;</span></span>}
+                            {!item.displaySPT && <span><span style={{paddingRight:'5px'}}><FontAwesomeIcon icon={fontawesome["faChevronRight"]} color="black" size="1x"/></span><span>{sptTitle}&nbsp;</span></span>}
+                            {item.displaySPT && <span><span style={{paddingRight:'5px'}}><FontAwesomeIcon icon={fontawesome["faChevronDown"]} color="black" size="1x"/></span><span>{sptTitle}&nbsp;</span></span>}
 					    </div>
                         {item.displaySPT && 
                             item.childSPT.map((item1, index1) => {
@@ -662,8 +664,8 @@ export default function Admin({ context,siteCollectionUrl }: IAdmin) {
                         }
 
                         <div style={{cursor:'pointer', paddingLeft:'40px'}} className="col-sm-12" onClick={() => showGroupBySPT(item,index,'OutsiderAccident')}>
-                            {!item.displaySPT && <span><span style={{paddingRight:'5px'}}><FontAwesomeIcon icon={fontawesome["faChevronRight"]} color="black" size="1x"/></span><span>復康服務經理&nbsp;</span></span>}
-                            {item.displaySPT && <span><span style={{paddingRight:'5px'}}><FontAwesomeIcon icon={fontawesome["faChevronDown"]} color="black" size="1x"/></span><span>復康服務經理&nbsp;</span></span>}
+                            {!item.displaySPT && <span><span style={{paddingRight:'5px'}}><FontAwesomeIcon icon={fontawesome["faChevronRight"]} color="black" size="1x"/></span><span>{sptTitle}&nbsp;</span></span>}
+                            {item.displaySPT && <span><span style={{paddingRight:'5px'}}><FontAwesomeIcon icon={fontawesome["faChevronDown"]} color="black" size="1x"/></span><span>{sptTitle}&nbsp;</span></span>}
 					    </div>
                         {item.displaySPT && 
                             item.childSPT.map((item1, index1) => {
