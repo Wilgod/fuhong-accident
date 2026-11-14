@@ -7,7 +7,14 @@
 // you can add your project related webpack configuration here, it will be merged using webpack-merge module
 // i.e. plugins: [new webpack.Plugin()]
 const webpackConfig = {
-
+  // xlsx-style references Node built-ins and an optional './cptable' module (same as gulpfile.js)
+  resolve: {
+    fallback: {
+      fs: false,
+      crypto: false
+    },
+    alias: { './cptable': false }
+  }
 }
 
 // for even more fine-grained control, you can apply custom webpack settings using below function

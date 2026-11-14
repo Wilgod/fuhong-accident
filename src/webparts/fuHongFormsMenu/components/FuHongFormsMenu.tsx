@@ -15,7 +15,7 @@ import { getAllServiceUnit, checkPermissionList } from '../../../api/FetchUser';
 import { IUser } from '../../../interface/IUser';
 import { locationFilterParser } from '../../../hooks/useServiceLocation';
 import ServiceUserAccidentAge from '../../../components/Statistics/ServiceUserAccident/ServiceUserAccidentAge';
-import { TagItemSuggestion } from 'office-ui-fabric-react';
+import { TagItemSuggestion } from '@fluentui/react';
 import ServiceUserAccidentSex from '../../../components/Statistics/ServiceUserAccident/ServiceUserAccidentGender';
 import ServiceUserAccidentIntelligence from '../../../components/Statistics/ServiceUserAccident/ServiceUserAccidentIntelligence';
 import ServiceUserAccidentASD from '../../../components/Statistics/ServiceUserAccident/ServiceUserAccidentASD';
@@ -102,8 +102,8 @@ export default class FuHongFormsMenu extends React.Component<IFuHongFormsMenuPro
   public constructor(props) {
     super(props);
     getCanvasZone();
-    sp.setup({ spfxContext: this.props.context });
-    graph.setup({ spfxContext: this.props.context });
+    sp.setup({ spfxContext: this.props.context as any });
+    graph.setup({ spfxContext: this.props.context as any });
 
     this.state = {
       formToggle: false,

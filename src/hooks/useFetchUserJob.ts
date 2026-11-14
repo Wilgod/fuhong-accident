@@ -45,7 +45,7 @@ export default function useFetchUserJob(spId: number,permissionList:any[], siteC
             } else if (sa.Status === "PENDING_SD_APPROVE") {
                 sa['StatusTC'] = '尚待服務總監批核';
             } else if (sa.Status === "PENDING_SPT_APPROVE") {
-                sa['StatusTC'] = '尚待高級物理治療師批核';
+                sa['StatusTC'] = '尚待復康服務經理批核';
             } else if (sa.Status === "PENDING_INVESTIGATE") {
                 sa['StatusTC'] = '尚待調查員填表';
             } else if (sa.Status === "DRAFT") {
@@ -104,7 +104,7 @@ export default function useFetchUserJob(spId: number,permissionList:any[], siteC
             } else if (oa.Status === "PENDING_SD_APPROVE") {
                 oa['StatusTC'] = '尚待服務總監批核';
             } else if (oa.Status === "PENDING_SPT_APPROVE") {
-                oa['StatusTC'] = '尚待高級物理治療師批核';
+                oa['StatusTC'] = '尚待復康服務經理批核';
             } else if (oa.Status === "PENDING_INVESTIGATE") {
                 oa['StatusTC'] = '尚待調查員填表';
             } else if (oa.Status === "DRAFT") {

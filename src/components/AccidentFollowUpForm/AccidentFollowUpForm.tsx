@@ -21,6 +21,7 @@ import { getUserInfoByEmailInUserInfoAD } from '../../api/FetchUser';
 import { notifyOutsiderAccident, notifyServiceUserAccident, notifyServiceUserAccidentSMSDComment, notifyServiceUserAccidentReject, notifyOutsiderAccidentReject } from '../../api/Notification';
 import { getQueryParameterString } from '../../utils/UrlQueryHelper';
 import { postLog } from '../../api/LogHelper';
+import { toPeoplePickerContext } from "../../utils/PeoplePickerContext";
 const formTypeParser = (formType: string, additonalString: string) => {
     switch (formType) {
         case "SERVICE_USER":
@@ -44,7 +45,7 @@ export default function AccidentFollowUpForm({ context, formType, styles, curren
     const type: string = getQueryParameterString("type");
     const [smDate, setSmDate] = useState(null); // 高級服務經理
     const [sdDate, setSdDate] = useState(null); // 服務總監
-    const [sptDate, setSptDate] = useState(null); // 高級物理治療師
+    const [sptDate, setSptDate] = useState(null); // 復康服務經理
 
     const [sptComment, setSptComment] = useState("");
     const [sdComment, setSdComment] = useState("");
@@ -59,7 +60,7 @@ export default function AccidentFollowUpForm({ context, formType, styles, curren
 
     const [serviceManager, setServiceManagerEmail, serviceManagerEmail] = useSharePointGroup(); //[此欄由高級服務經理/服務經理填寫]
     const [serviceDirector, setServiceDirectorEmail, serviceDirectorEmail] = useSharePointGroup(); //[服務總監]
-    const [sPhysicalTherapy, setSPhysicalTherapyEmail, sPhysicalTherapyEmail] = useSharePointGroup(); // [此欄由高級物理治療師填寫]
+    const [sPhysicalTherapy, setSPhysicalTherapyEmail, sPhysicalTherapyEmail] = useSharePointGroup(); // [此欄由復康服務經理填寫]
     const [serviceUserUnitEn, setServiceUserUnitEn] = useState("");
     const [serviceUserUnit, setServiceUserUnit] = useState("");
     const [accidentSMbackup, setAccidentSMbackup] = useState("");
@@ -985,24 +986,24 @@ export default function AccidentFollowUpForm({ context, formType, styles, curren
                 <section className="mb-3">
                     <div className="form-row mb-2">
                         <div className="col-12 font-weight-bold mb-2">
-                            <span className={`${styles.fieldTitle} ${styles.fillIn}`}>[此欄由高級物理治療師填寫]</span>
+                            <span className={`${styles.fieldTitle} ${styles.fillIn}`}>[此欄由復康服務經理填寫]</span>
                         </div>
                     </div>
                     <div className="form-row mb-2">
-                        {/* 高級物理治療師姓名 */}
-                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>高級物理治療師姓名</label>
+                        {/* 復康服務經理姓名 */}
+                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>復康服務經理姓名</label>
                         <div className="col-12 col-md-4">
                             {/* <PeoplePicker
-                                context={context}
+                                context={toPeoplePickerContext(context)}
                                 personSelectionLimit={1}
                                 showtooltip={false}
                                 principalTypes={[PrincipalType.User]}
                                 resolveDelay={1000}
-                                selectedItems={setSptPicker}
+                                onChange={setSptPicker}
                                 defaultSelectedUsers={sptAD && [sptAD.mail]}
                             /> */}
                             {/* <select className="form-control" value={sPhysicalTherapyEmail} onChange={(event) => setSPhysicalTherapyEmail(event.target.value)}>
-                                <option>請選擇高級物理治療師</option>
+                                <option>請選擇復康服務經理</option>
                                 {
                                     sptList.map((spt) => {
                                         return <option value={spt.mail}>{spt.displayName}</option>
@@ -1020,7 +1021,7 @@ export default function AccidentFollowUpForm({ context, formType, styles, curren
                     </div>
                     <div className="form-row mb-2">
                         {/* 評語 */}
-                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>高級物理治療師評語</label>
+                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>復康服務經理評語</label>
                         <div className="col">
                             <AutosizeTextarea className="form-control" name="sptComment" onChange={(event) => setSptComment(event.target.value)} value={sptComment} disabled={type=='cms' ||!stageThreePendingSdApproveForSpt(CURRENT_USER.email, currentUserRole, formStatus, formStage, formTwentyOneData, accidentFollowUpFormList, selectedAccidentFollowUpFormId)} />
                         </div>
@@ -1048,13 +1049,13 @@ export default function AccidentFollowUpForm({ context, formType, styles, curren
                         <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>服務總監姓名</label>
                         <div className="col-12 col-md-4">
                             {/* <PeoplePicker
-                                context={context}
+                                context={toPeoplePickerContext(context)}
                                 personSelectionLimit={1}
                                 showtooltip={false}
                                 principalTypes={[PrincipalType.User]}
                                 resolveDelay={1000}
                                 ensureUser={true}
-                                selectedItems={setSdPicker}
+                                onChange={setSdPicker}
                                 defaultSelectedUsers={sdAD && [sdAD.mail]}
                             /> */}
                             {/* <select className="form-control" value={serviceDirectorEmail} onChange={(event) => setServiceDirectorEmail(event.target.value)}>

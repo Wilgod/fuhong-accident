@@ -38,6 +38,7 @@ import { IItemAddResult } from "@pnp/sp/items";
 import { Modal } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import * as fontawesome from '@fortawesome/free-solid-svg-icons';
+import { toPeoplePickerContext } from "../../../utils/PeoplePickerContext";
 if (document.getElementById('workbenchPageContent') != null) {
     document.getElementById('workbenchPageContent').style.maxWidth = 'none';
 }
@@ -75,7 +76,7 @@ export default function OutsidersAccidentForm({ context, formSubmittedHandler, c
     const [smComment, setSmComment] = useState("");
     const [sdComment, setSdComment] = useState("");
     const [sptComment, setSptComment] = useState("");
-    const [sPhysicalTherapy, setSPhysicalTherapyEmail, sPhysicalTherapyEmail] = useSharePointGroup(); // [此欄由高級物理治療師填寫]
+    const [sPhysicalTherapy, setSPhysicalTherapyEmail, sPhysicalTherapyEmail] = useSharePointGroup(); // [此欄由復康服務經理填寫]
     const [investigator, setInvestigator, investigatorPickerInfo] = useUserInfoAD(); // [調查]
     const [serviceLocation, setServiceLocation] = useState("");
     const [userInfo, setCurrentUserEmail, spUserInfo] = useUserInfo(siteCollectionUrl);
@@ -412,13 +413,13 @@ export default function OutsidersAccidentForm({ context, formSubmittedHandler, c
         body["SMId"] = spSmInfo.Id;
         // 服務總監
         body["SDId"] = spSdInfo.Id;
-        // 高級物理治療師
+        // 復康服務經理
         if (sPhysicalTherapy) {
             body["SPTId"] = sPhysicalTherapy.Id;
         } else {
             //error implementation
             error["spt"] = true;
-            msg += "請填寫高級物理治療師\n";
+            msg += "請填寫復康服務經理\n";
         }
 
         if ((currentUserRole === Role.SERVICE_MANAGER && status === "SUBMIT") || skipApproval) {
@@ -1774,13 +1775,13 @@ export default function OutsidersAccidentForm({ context, formSubmittedHandler, c
                         <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>填報人姓名</label>
                         <div className="col-12 col-md-4">
                             {/* <PeoplePicker
-                                context={context}
+                                context={toPeoplePickerContext(context)}
                                 titleText=""
                                 showtooltip={false}
                                 personSelectionLimit={1}
                                 ensureUser={true}
-                                isRequired={false}
-                                selectedItems={setReporter}
+                                required={false}
+                                onChange={setReporter}
                                 showHiddenInUI={false}
                                 defaultSelectedUsers={
                                     reporter && [reporter.mail]
@@ -1815,13 +1816,13 @@ export default function OutsidersAccidentForm({ context, formSubmittedHandler, c
                         <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>高級服務經理/<span className="d-sm-inline d-md-block">服務經理姓名</span></label>
                         <div className="col-12 col-md-4">
                             {/* <PeoplePicker
-                                context={context}
+                                context={toPeoplePickerContext(context)}
                                 titleText=""
                                 showtooltip={false}
                                 personSelectionLimit={1}
                                 ensureUser={true}
-                                isRequired={false}
-                                selectedItems={(e) => { console }}
+                                required={false}
+                                onChange={(e) => { console }}
                                 showHiddenInUI={false} /> */}
                             {
                                 formInitial(currentUserRole, formStatus) && Array.isArray(departments) && departments.length > 0 && departments[0].override === true ?
@@ -1872,13 +1873,13 @@ export default function OutsidersAccidentForm({ context, formSubmittedHandler, c
                         <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>服務總監姓名</label>
                         <div className="col-12 col-md-4">
                             {/* <PeoplePicker
-                                context={context}
+                                context={toPeoplePickerContext(context)}
                                 titleText=""
                                 showtooltip={false}
                                 personSelectionLimit={1}
                                 ensureUser={true}
-                                isRequired={false}
-                                selectedItems={(e) => { console }}
+                                required={false}
+                                onChange={(e) => { console }}
                                 showHiddenInUI={false} /> */}
                             {
                                 formInitial(currentUserRole, formStatus) && Array.isArray(departments) && departments.length > 0 && departments[0].override === true ?
@@ -1916,13 +1917,13 @@ export default function OutsidersAccidentForm({ context, formSubmittedHandler, c
                 <section className="mb-4">
                     <div className="form-row mb-2">
                         <div className="col-12 font-weight-bold mb-2">
-                            <span className={`${styles.fieldTitle} ${styles.fillIn}`}>[此欄由高級物理治療師填寫]</span>
+                            <span className={`${styles.fieldTitle} ${styles.fillIn}`}>[此欄由復康服務經理填寫]</span>
                         </div>
                     </div>
 
                     <div className="form-row mb-2">
-                        {/* 高級物理治療師姓名 */}
-                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>高級物理治療師姓名</label>
+                        {/* 復康服務經理姓名 */}
+                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>復康服務經理姓名</label>
                         <div className="col-12 col-md-4">
                             <select className={`custom-select  `} value={sPhysicalTherapyEmail} onChange={(event) => setSPhysicalTherapyEmail(event.target.value)}
                                 disabled={!pendingSmApprove(CURRENT_USER.email, currentUserRole, formStatus, formStage, smInfo) && !formInitial(currentUserRole, formStatus) && !pendingSptApproveForSPT(CURRENT_USER.email, currentUserRole, formStatus, formStage, sPhysicalTherapyEmail)}>
@@ -1943,7 +1944,7 @@ export default function OutsidersAccidentForm({ context, formSubmittedHandler, c
 
                     <div className="form-row mb-2">
                         {/* 評語 */}
-                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>高級物理治療師評語</label>
+                        <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>復康服務經理評語</label>
                         <div className="col">
                             <AutosizeTextarea className="form-control" value={sptComment} onChange={(event) => setSptComment(event.target.value)} disabled={!pendingSptApproveForSPT(CURRENT_USER.email, currentUserRole, formStatus, formStage, sPhysicalTherapyEmail)} />
                         </div>
@@ -1958,13 +1959,13 @@ export default function OutsidersAccidentForm({ context, formSubmittedHandler, c
                                     <input type="text" className="form-control" value={(investigator && investigator.displayName) || ""} disabled />
                                     :
                                     <PeoplePicker
-                                        context={context}
+                                        context={toPeoplePickerContext(context)}
                                         titleText=""
                                         showtooltip={false}
                                         personSelectionLimit={1}
                                         ensureUser={true}
-                                        isRequired={false}
-                                        selectedItems={setInvestigator}
+                                        required={false}
+                                        onChange={setInvestigator}
                                         showHiddenInUI={false}
                                         defaultSelectedUsers={investigator && [investigator.mail]}
                                         disabled={!pendingSptApproveForSPT(CURRENT_USER.email, currentUserRole, formStatus, formStage, sPhysicalTherapyEmail)}

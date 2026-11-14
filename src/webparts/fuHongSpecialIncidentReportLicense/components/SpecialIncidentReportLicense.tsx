@@ -7,7 +7,7 @@ import { PeoplePicker, PrincipalType } from "@pnp/spfx-controls-react/lib/People
 import { WebPartContext } from '@microsoft/sp-webpart-base';
 import AutosizeTextarea from "../../../components/AutosizeTextarea/AutosizeTextarea";
 import { IErrorFields, ISpecialIncidentReportLicenseProps, ISpecialIncidentReportLicenseStates } from './ISpecialIncidentReportLicense';
-import { inputProperties } from 'office-ui-fabric-react';
+import { inputProperties } from '@fluentui/react';
 import { createIncidentFollowUpForm, createSpecialIncidentReportAllowance, createSpecialIncidentReportLicense, getSpecialIncidentReportLicenseAllAttachmentById, updateSpecialIncidentReportLicense, updateSpecialIncidentReportLicenseAttachmentById, deleteSpecialIncidentReportLicense } from '../../../api/PostFuHongList';
 import { getDepartmentByShortName, getUserInfoByEmailInUserInfoAD, getAllServiceUnit } from '../../../api/FetchUser';
 import useUserInfo from '../../../hooks/useUserInfo';
@@ -37,6 +37,7 @@ import { Modal } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import * as fontawesome from '@fortawesome/free-solid-svg-icons';
 import { getQueryParameterString } from '../../../utils/UrlQueryHelper';
+import { toPeoplePickerContext } from "../../../utils/PeoplePickerContext";
 export default function SpecialIncidentReportLicense({ context, styles, formSubmittedHandler, currentUserRole, formData, isPrintMode, siteCollectionUrl, departmentList, speicalIncidentReportWorkflow, print, permissionList }: ISpecialIncidentReportLicenseProps) {
     const type: string = getQueryParameterString("type");
     const [formStatus, setFormStatus] = useState("");
@@ -2929,12 +2930,12 @@ export default function SpecialIncidentReportLicense({ context, styles, formSubm
                                             {/* <input type="text" className="form-control" value={form.guardianStaff} name="guardianStaff" onChange={inputFieldHandler}
                                                 disabled={!pendingSmApprove(CURRENT_USER.email,currentUserRole, formStatus, formStage, spSmInfo) && !formInitial(currentUserRole, formStatus)} /> */}
                                             <PeoplePicker
-                                                context={context}
+                                                context={toPeoplePickerContext(context)}
                                                 personSelectionLimit={1}
                                                 showtooltip={false}
                                                 principalTypes={[PrincipalType.User]}
                                                 resolveDelay={1000}
-                                                selectedItems={setNotifyStaff}
+                                                onChange={setNotifyStaff}
                                                 defaultSelectedUsers={notifyStaff && [notifyStaff.mail]}
                                                 disabled={type=='cms' || (!pendingSmApprove(CURRENT_USER.email, currentUserRole, formStatus, formStage, spSmInfo) && !formInitial(currentUserRole, formStatus))}
                                             />
@@ -2983,7 +2984,7 @@ export default function SpecialIncidentReportLicense({ context, styles, formSubm
                         <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>填報人姓名</label>
                         <div className="col-12 col-md-4">
                             {/* <PeoplePicker
-                                context={context}
+                                context={toPeoplePickerContext(context)}
                                 personSelectionLimit={1}
                                 showtooltip={false}
                                 principalTypes={[PrincipalType.User]}
@@ -3155,7 +3156,7 @@ export default function SpecialIncidentReportLicense({ context, styles, formSubm
                         <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>填報人姓名</label>
                         <div className="col-12 col-md-4">
                             {/* <PeoplePicker
-                                context={context}
+                                context={toPeoplePickerContext(context)}
                                 personSelectionLimit={1}
                                 showtooltip={false}
                                 principalTypes={[PrincipalType.User]}

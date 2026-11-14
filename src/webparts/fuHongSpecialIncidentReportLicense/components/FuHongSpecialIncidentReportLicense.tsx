@@ -80,8 +80,8 @@ export default class FuHongSpecialIncidentReportLicense extends React.Component<
     getCanvasZone();
     console.log("Flow 4");
 
-    sp.setup({ spfxContext: this.props.context });
-    graph.setup({ spfxContext: this.props.context });
+    sp.setup({ spfxContext: this.props.context as any });
+    graph.setup({ spfxContext: this.props.context as any });
 
     this.state = {
       currentUserRole: Role.NoAccessRight,//Role.GENERAL,

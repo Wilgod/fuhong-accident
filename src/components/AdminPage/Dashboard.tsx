@@ -17,6 +17,7 @@ import useSharePointGroup from '../../hooks/useSharePointGroup';
 import { updateAccidentReportFormById, updateServiceUserAccidentById, updateAccidentFollowUpRepotFormById, updateOutsiderAccidentFormById, updateOtherIncidentReport, updateSpecialIncidentReportLicense, updateSpecialIncidentReportAllowance, updateIncidentFollowUpForm} from '../../api/PostFuHongList';
 import { notifyUpdate, notifyInvestigatorUpdate } from '../../api/Notification';
 import useUserInfoAD from '../../hooks/useUserInfoAD';
+import { toPeoplePickerContext } from "../../utils/PeoplePickerContext";
 interface IDashboard {
     item: any;
     index:number;
@@ -75,7 +76,7 @@ export default function Dashboard({ context, siteCollectionUrl, type, serviceUni
         },
         {
             dataField: 'CurrentSPT',
-            text: '高級物理治療師姓名',
+            text: '復康服務經理姓名',
             formatter: sptFormatter.bind(this)
         }
     ]
@@ -371,7 +372,7 @@ export default function Dashboard({ context, siteCollectionUrl, type, serviceUni
                   <div style={{ marginTop: '15px', overflowX: 'hidden' }}>
                       {position == 'SM' && '更改高級服務經理'}
                       {position == 'SD' && '更改服務總監'}
-                      {position == 'SPT' && '更改高級物理治療師'}
+                      {position == 'SPT' && '更改復康服務經理'}
                       {position == 'Investigator' && '更改調查員'}
                   </div>
                   <div className="form-row mb-2">
@@ -404,14 +405,14 @@ export default function Dashboard({ context, siteCollectionUrl, type, serviceUni
                             }
                             {item.groupby == 'CurrentInvestigator' && 
                             <PeoplePicker
-                                context={context}
+                                context={toPeoplePickerContext(context)}
                                 titleText=""
                                 showtooltip={false}
                                 personSelectionLimit={1}
                                 ensureUser={true}
-                                isRequired={false}
+                                required={false}
                                 showHiddenInUI={false}
-                                selectedItems={setInvestigator}
+                                onChange={setInvestigator}
                             />
                             }
                         </div>

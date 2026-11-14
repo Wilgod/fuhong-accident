@@ -47,6 +47,7 @@ import { getAllServiceUnit, checkPermissionList } from '../../../api/FetchUser';
 import { getQueryParameterString } from '../../../utils/UrlQueryHelper';
 import 'bootstrap/dist/css/bootstrap.css';
 import arraySort from 'array-sort';
+import { toPeoplePickerContext } from "../../../utils/PeoplePickerContext";
 if (document.getElementById('workbenchPageContent') != null) {
     document.getElementById('workbenchPageContent').style.maxWidth = '1920px';
 }
@@ -71,7 +72,7 @@ export default function ServiceUserAccidentForm({ context, currentUserRole, form
     const [reporterLeave, setReporterLeave] = useState(null); // 填報人姓名
     // const [serviceManager, setServiceManagerEmail, serviceManagerEmail] = useSharePointGroup(); //[此欄由高級服務經理/服務經理填寫]
     // const [serviceDirector, setServiceDirectorEmail, serviceDirectorEmail] = useSharePointGroup(); // [此欄由服務總監填寫]
-    const [sPhysicalTherapy, setSPhysicalTherapyEmail, sPhysicalTherapyEmail] = useSharePointGroup(); // [此欄由高級物理治療師填寫]
+    const [sPhysicalTherapy, setSPhysicalTherapyEmail, sPhysicalTherapyEmail] = useSharePointGroup(); // [此欄由復康服務經理填寫]
     const [investigator, setInvestigator, investigatorPickerInfo] = useUserInfoAD(); // [調查]
     const [serviceUserList, serviceUser, serviceUserRecordId, setServiceUserRecordId] = useServiceUser();
     const [cmsUserList, setCmsUserList] = useState([]);
@@ -691,13 +692,13 @@ export default function ServiceUserAccidentForm({ context, currentUserRole, form
         //     error.serviceDirector = "請選擇";
         // }
 
-        // 高級物理治療師
+        // 復康服務經理
         if (sPhysicalTherapy) {
             body["SPTId"] = sPhysicalTherapy.Id;
         } else {
             //error implementation
             error["SPTId"] = true;
-            msg += "請填寫高級物理治療師\n";
+            msg += "請填寫復康服務經理\n";
         }
 
 
@@ -2783,13 +2784,13 @@ export default function ServiceUserAccidentForm({ context, currentUserRole, form
                                     <input type="text" className="form-control" value={(contactStaff ? contactStaff.displayName : contactStaffLeave ? contactStaffLeave.displayName : "")} disabled={type=='cms' ||true} />
                                     :
                                     <PeoplePicker
-                                        context={context}
+                                        context={toPeoplePickerContext(context)}
                                         titleText=""
                                         showtooltip={false}
                                         personSelectionLimit={1}
                                         ensureUser={true}
-                                        isRequired={false}
-                                        selectedItems={setContactStaff}
+                                        required={false}
+                                        onChange={setContactStaff}
                                         showHiddenInUI={false}
                                         defaultSelectedUsers={contactStaff && [contactStaff.mail]}
                                     />
@@ -2830,8 +2831,8 @@ export default function ServiceUserAccidentForm({ context, currentUserRole, form
                                     //     showtooltip={false}
                                     //     personSelectionLimit={1}
                                     //     ensureUser={true}
-                                    //     isRequired={false}
-                                    //     selectedItems={setReporter}
+                                    //     required={false}
+                                    //     onChange={setReporter}
                                     //     showHiddenInUI={false}
                                     //     defaultSelectedUsers={
                                     //         reporter && [reporter.mail]
@@ -2870,13 +2871,13 @@ export default function ServiceUserAccidentForm({ context, currentUserRole, form
                         <label className={`col-12 col-xl-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>高級服務經理/<span className="d-sm-inline d-xl-block">服務經理姓名</span></label>
                         <div className={`col-12 col-xl-4 ${(error && error['SMId']) ? styles.divInvalid : ""}`}>
                             {/* <PeoplePicker
-                                context={context}
+                                context={toPeoplePickerContext(context)}
                                 titleText=""
                                 showtooltip={false}
                                 personSelectionLimit={1}
                                 ensureUser={true}
-                                isRequired={false}
-                                selectedItems={setServiceManger}
+                                required={false}
+                                onChange={setServiceManger}
                                 showHiddenInUI={false}
                                 defaultSelectedUsers={serviceManger && [serviceManger.mail]}
                             /> */}
@@ -2939,12 +2940,12 @@ export default function ServiceUserAccidentForm({ context, currentUserRole, form
                         <label className={`col-12 col-xl-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>服務總監姓名</label>
                         <div className={`col-12 col-xl-4 ${(error && error['SDId']) ? styles.divInvalid : ""}`}>
                             {/* <PeoplePicker
-                                context={context}
+                                context={toPeoplePickerContext(context)}
                                 showtooltip={false}
                                 personSelectionLimit={1}
                                 ensureUser={true}
-                                isRequired={false}
-                                selectedItems={setServiceDirector}
+                                required={false}
+                                onChange={setServiceDirector}
                                 showHiddenInUI={false}
                                 defaultSelectedUsers={serviceDirector && [serviceDirector.mail]}
                             /> */}
@@ -2991,22 +2992,22 @@ export default function ServiceUserAccidentForm({ context, currentUserRole, form
                 <section className="mb-5">
                     <div className="form-row mb-2">
                         <div className="col-12 font-weight-bold mb-2">
-                            <span className={`${styles.fieldTitle} ${styles.fillIn}`}>[此欄由高級物理治療師填寫]</span>
+                            <span className={`${styles.fieldTitle} ${styles.fillIn}`}>[此欄由復康服務經理填寫]</span>
                         </div>
                     </div>
 
                     <div className="form-row mb-2">
-                        {/* 高級物理治療師姓名 */}
-                        <label className={`col-12 col-xl-2 col-form-label ${styles.fieldTitle} pt-xl-0 pr-xl-0`}>高級物理治療師姓名</label>
+                        {/* 復康服務經理姓名 */}
+                        <label className={`col-12 col-xl-2 col-form-label ${styles.fieldTitle} pt-xl-0 pr-xl-0`}>復康服務經理姓名</label>
                         <div className="col-12 col-xl-4">
                             {/* <PeoplePicker
-                                context={context}
+                                context={toPeoplePickerContext(context)}
                                 titleText=""
                                 showtooltip={false}
                                 personSelectionLimit={1}
                                 ensureUser={true}
-                                isRequired={false}
-                                selectedItems={setSPhysicalTherapy}
+                                required={false}
+                                onChange={setSPhysicalTherapy}
                                 showHiddenInUI={false}
                                 defaultSelectedUsers={sPhysicalTherapy && [sPhysicalTherapy.mail]}
                             /> */}
@@ -3030,7 +3031,7 @@ export default function ServiceUserAccidentForm({ context, currentUserRole, form
 
                     <div className="form-row mb-2">
                         {/* 評語 */}
-                        <label className={`col-12 col-xl-2 col-form-label ${styles.fieldTitle} pt-xl-0 pr-xl-0`}>高級物理治療師評語</label>
+                        <label className={`col-12 col-xl-2 col-form-label ${styles.fieldTitle} pt-xl-0 pr-xl-0`}>復康服務經理評語</label>
                         <div className="col">
                             <AutosizeTextarea className="form-control" value={sptComment} onChange={(event) => setSptComment(event.target.value)} disabled={type=='cms' ||!pendingSptApproveForSPT(CURRENT_USER.email, currentUserRole, formStatus, formStage, sPhysicalTherapyEmail)} />
                         </div>
@@ -3045,13 +3046,13 @@ export default function ServiceUserAccidentForm({ context, currentUserRole, form
                                     <input type="text" className="form-control" value={(investigator && investigator.displayName) || ""} disabled />
                                     :
                                     <PeoplePicker
-                                        context={context}
+                                        context={toPeoplePickerContext(context)}
                                         titleText=""
                                         showtooltip={false}
                                         personSelectionLimit={1}
                                         ensureUser={true}
-                                        isRequired={false}
-                                        selectedItems={setInvestigator}
+                                        required={false}
+                                        onChange={setInvestigator}
                                         showHiddenInUI={false}
                                         defaultSelectedUsers={investigator && [investigator.mail]}
                                         disabled={type=='cms' ||!pendingSptApproveForSPT(CURRENT_USER.email, currentUserRole, formStatus, formStage, sPhysicalTherapyEmail)}

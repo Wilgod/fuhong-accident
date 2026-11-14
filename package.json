@@ -4,30 +4,34 @@
   "private": true,
   "main": "lib/index.js",
   "engines": {
-    "node": ">=0.10.0"
+    "node": ">=18.17.1 <19.0.0"
   },
   "scripts": {
     "build": "gulp bundle",
     "clean": "gulp clean",
     "test": "gulp test",
-    "serve": "gulp bundle --custom-serve --max_old_space_size=4096 && fast-serve"
+    "serve": "fast-serve"
   },
   "dependencies": {
+    "@fluentui/react": "^8.106.4",
     "@fortawesome/fontawesome-svg-core": "1.2.30",
     "@fortawesome/free-solid-svg-icons": "5.14.0",
-    "@fortawesome/react-fontawesome": "0.1.11",
-    "@microsoft/sp-core-library": "1.11.0",
-    "@microsoft/sp-lodash-subset": "1.11.0",
-    "@microsoft/sp-office-ui-fabric-core": "1.11.0",
-    "@microsoft/sp-property-pane": "1.11.0",
-    "@microsoft/sp-webpart-base": "1.11.0",
+    "@fortawesome/react-fontawesome": "0.1.19",
+    "@microsoft/sp-core-library": "1.20.0",
+    "@microsoft/sp-http": "1.20.0",
+    "@microsoft/sp-lodash-subset": "1.20.0",
+    "@microsoft/sp-office-ui-fabric-core": "1.20.0",
+    "@microsoft/sp-property-pane": "1.20.0",
+    "@microsoft/sp-webpart-base": "1.20.0",
     "@pnp/graph": "^2.8.0",
     "@pnp/pnpjs": "^2.8.0",
     "@pnp/sp": "^2.8.0",
-    "@pnp/spfx-controls-react": "^1.19.0",
+    "@pnp/spfx-controls-react": "3.20.0",
+    "array-sort": "^1.0.0",
     "autosize": "^5.0.1",
     "bootstrap": "^4.4.1",
     "chart.js": "^3.6.2",
+    "classnames": "^2.3.2",
     "copy-to-clipboard": "^3.3.1",
     "downloadjs": "^1.4.7",
     "draft-js": "^0.11.7",
@@ -35,16 +39,16 @@
     "file-saver": "^2.0.5",
     "html-docx-js-typescript": "^0.1.5",
     "html2canvas": "^1.4.1",
+    "lodash": "^4.17.21",
     "moment": "^2.29.1",
-    "office-ui-fabric-react": "6.214.0",
-    "react": "16.8.5",
+    "react": "17.0.1",
     "react-bootstrap": "^0.32.4",
     "react-bootstrap-table-next": "^4.0.3",
     "react-bootstrap-table2-paginator": "^2.1.2",
     "react-chartjs-2": "^4.0.0",
     "react-datepicker": "^4.1.1",
     "react-device-detect": "^2.2.3",
-    "react-dom": "16.8.5",
+    "react-dom": "17.0.1",
     "react-draft-wysiwyg": "^1.14.5",
     "react-dropzone": "^11.3.4",
     "react-google-charts": "^3.0.15",
@@ -55,24 +59,44 @@
     "react-textarea-autosize": "^8.3.3",
     "save-as": "^0.1.8",
     "styled-components": "^5.3.0",
+    "tslib": "2.3.1",
     "use-react-screenshot": "^3.0.0",
     "xlsx": "^0.14.2",
     "xlsx-style": "^0.8.13"
   },
   "devDependencies": {
-    "@types/react": "16.8.8",
-    "@types/react-dom": "16.8.3",
-    "@microsoft/sp-build-web": "1.11.0",
-    "@microsoft/sp-tslint-rules": "1.11.0",
-    "@microsoft/sp-module-interfaces": "1.11.0",
-    "@microsoft/sp-webpart-workbench": "1.11.0",
-    "@microsoft/rush-stack-compiler-3.3": "0.3.5",
-    "gulp": "~3.9.1",
-    "@types/chai": "3.4.34",
-    "@types/mocha": "2.2.38",
-    "ajv": "~5.2.2",
-    "@types/webpack-env": "1.13.1",
-    "@types/es6-promise": "0.0.33",
-    "spfx-fast-serve-helpers": "~1.11.0"
+    "@microsoft/eslint-config-spfx": "1.20.2",
+    "@microsoft/eslint-plugin-spfx": "1.20.2",
+    "@microsoft/rush-stack-compiler-4.7": "0.1.0",
+    "@microsoft/sp-build-web": "1.20.2",
+    "@microsoft/sp-module-interfaces": "1.20.2",
+    "@rushstack/eslint-config": "2.5.1",
+    "@types/react": "17.0.45",
+    "@types/react-dom": "17.0.17",
+    "@types/webpack-env": "~1.15.2",
+    "ajv": "^8.12.0",
+    "eslint": "8.57.0",
+    "eslint-plugin-react-hooks": "4.3.0",
+    "gulp": "4.0.2",
+    "spfx-fast-serve-helpers": "~1.20.4",
+    "typescript": "4.7.4"
+  },
+  "overrides": {
+    "react-bootstrap-table-next": {
+      "react": "$react",
+      "react-dom": "$react-dom"
+    },
+    "react-bootstrap-table2-paginator": {
+      "react": "$react",
+      "react-dom": "$react-dom"
+    },
+    "react-html-table-to-excel": {
+      "react": "$react",
+      "react-dom": "$react-dom"
+    },
+    "use-react-screenshot": {
+      "react": "$react",
+      "react-dom": "$react-dom"
+    }
   }
 }

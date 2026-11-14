@@ -887,7 +887,7 @@ return <>
                 </div>
                 <div className="form-row mb-3" style={{fontSize:'18px'}}>
                     <div className={`col-12`} style={{marginTop:'20px'}}>
-                    此欄由高級物理治療師填寫
+                    此欄由復康服務經理填寫
                     </div>
                     <div className={`col-12`}>
                         <table style={{width:'950px'}}>
@@ -920,7 +920,7 @@ return <>
                         <table style={{width:'950px'}}>
                             <tr>
                                 <td style={{width:'250px'}}>
-                                高級物理治療師姓名
+                                復康服務經理姓名
                                 </td>
                                 <td style={{borderBottom:'1px solid',width:'250px'}}>
                                 {formData != null && formData.SPT != null && formData.SPT.Title}
@@ -1259,7 +1259,7 @@ return <>
                         </table>
                     </div>
                     <div className={`col-12`}>
-                    高級物理治療師建議
+                    復康服務經理建議
                     </div>
                     <div className={`col-12`}>
                         <table style={{width:'780px'}}>
@@ -1274,7 +1274,7 @@ return <>
                         <table  style={{width:'780px',margin:'20px 0 20px'}}>
                             <tr>
                                 <td  style={{width:'180px'}}>
-                                高級物理治療師簽署
+                                復康服務經理簽署
                                 </td>
                                 <td style={{width:'250px', borderBottom:'1px solid'}}>
                                 {formTwentyData != null && formTwentyData.SPT.Title != null ? formTwentyData.SPT.Title : ''}

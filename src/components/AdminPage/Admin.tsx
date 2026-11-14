@@ -601,8 +601,8 @@ export default function Admin({ context,siteCollectionUrl }: IAdmin) {
                         }
 
                         <div style={{cursor:'pointer', paddingLeft:'40px'}} className="col-sm-12" onClick={() => showGroupBySPT(item,index,'ServiceUser')}>
-                            {!item.displaySPT && <span><span style={{paddingRight:'5px'}}><FontAwesomeIcon icon={fontawesome["faChevronRight"]} color="black" size="1x"/></span><span>高級物理治療師&nbsp;</span></span>}
-                            {item.displaySPT && <span><span style={{paddingRight:'5px'}}><FontAwesomeIcon icon={fontawesome["faChevronDown"]} color="black" size="1x"/></span><span>高級物理治療師&nbsp;</span></span>}
+                            {!item.displaySPT && <span><span style={{paddingRight:'5px'}}><FontAwesomeIcon icon={fontawesome["faChevronRight"]} color="black" size="1x"/></span><span>復康服務經理&nbsp;</span></span>}
+                            {item.displaySPT && <span><span style={{paddingRight:'5px'}}><FontAwesomeIcon icon={fontawesome["faChevronDown"]} color="black" size="1x"/></span><span>復康服務經理&nbsp;</span></span>}
 					    </div>
                         {item.displaySPT && 
                             item.childSPT.map((item1, index1) => {
@@ -662,8 +662,8 @@ export default function Admin({ context,siteCollectionUrl }: IAdmin) {
                         }
 
                         <div style={{cursor:'pointer', paddingLeft:'40px'}} className="col-sm-12" onClick={() => showGroupBySPT(item,index,'OutsiderAccident')}>
-                            {!item.displaySPT && <span><span style={{paddingRight:'5px'}}><FontAwesomeIcon icon={fontawesome["faChevronRight"]} color="black" size="1x"/></span><span>高級物理治療師&nbsp;</span></span>}
-                            {item.displaySPT && <span><span style={{paddingRight:'5px'}}><FontAwesomeIcon icon={fontawesome["faChevronDown"]} color="black" size="1x"/></span><span>高級物理治療師&nbsp;</span></span>}
+                            {!item.displaySPT && <span><span style={{paddingRight:'5px'}}><FontAwesomeIcon icon={fontawesome["faChevronRight"]} color="black" size="1x"/></span><span>復康服務經理&nbsp;</span></span>}
+                            {item.displaySPT && <span><span style={{paddingRight:'5px'}}><FontAwesomeIcon icon={fontawesome["faChevronDown"]} color="black" size="1x"/></span><span>復康服務經理&nbsp;</span></span>}
 					    </div>
                         {item.displaySPT && 
                             item.childSPT.map((item1, index1) => {

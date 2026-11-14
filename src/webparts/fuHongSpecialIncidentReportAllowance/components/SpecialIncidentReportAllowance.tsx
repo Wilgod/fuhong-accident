@@ -32,6 +32,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import * as fontawesome from '@fortawesome/free-solid-svg-icons';
 import StyledDropzone from "../../../components/Dropzone/Dropzone";
 import { attachmentsFilesFormatParser } from '../../../utils/FilesParser';
+import { toPeoplePickerContext } from "../../../utils/PeoplePickerContext";
 const footNoteOne = "指在服務單位內及／或在其他地方提供服務時所發生的特別事故";
 const footNoteTwo = "包括寄養家庭的寄養家長及兒童之家的家舍家長及其家庭成員";
 
@@ -2051,13 +2052,13 @@ export default function SpecialIncidentReportAllowance({ context, styles, formSu
                         <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>姓名</label>
                         <div className="col-12 col-md-4">
                             {/* <PeoplePicker
-                                context={context}
+                                context={toPeoplePickerContext(context)}
                                 titleText=""
                                 showtooltip={false}
                                 personSelectionLimit={1}
                                 ensureUser={true}
-                                isRequired={false}
-                                selectedItems={(e) => { console }}
+                                required={false}
+                                onChange={(e) => { console }}
                                 showHiddenInUI={false} /> */}
                             <input className="form-control" value={reporter && reporter.displayName || ""} disabled />
                         </div>

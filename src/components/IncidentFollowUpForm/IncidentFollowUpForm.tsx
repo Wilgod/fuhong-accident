@@ -17,6 +17,7 @@ import { notifySpecialIncidentAllowance, notifyOtherIncident, notifySpecialIncid
 import { postLog } from '../../api/LogHelper';
 import { getUserInfoByEmailInUserInfoAD } from '../../api/FetchUser';
 import { getQueryParameterString } from '../../utils/UrlQueryHelper';
+import { toPeoplePickerContext } from "../../utils/PeoplePickerContext";
 interface UserInfo {
 	id: string;
 	email: string;
@@ -983,7 +984,7 @@ export default function IncidentFollowUpForm({ context, styles, formType, formSu
                         <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>高級服務經理/<span className="d-sm-inline d-md-block">服務經理姓名</span></label>
                         <div className="col-12 col-md-4">
                             {/* <PeoplePicker
-                                context={context}
+                                context={toPeoplePickerContext(context)}
                                 personSelectionLimit={1}
                                 showtooltip={false}
                                 principalTypes={[PrincipalType.User]}
@@ -1018,7 +1019,7 @@ export default function IncidentFollowUpForm({ context, styles, formType, formSu
                         <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>服務總監姓名</label>
                         <div className="col-12 col-md-4">
                             {/* <PeoplePicker
-                                context={context}
+                                context={toPeoplePickerContext(context)}
                                 personSelectionLimit={1}
                                 showtooltip={false}
                                 principalTypes={[PrincipalType.User]}

@@ -31,3 +31,6 @@ obj
 # Styles Generated Code
 *.scss.ts
 *.scss.d.ts
+# SPFx 1.20
+.heft
+release

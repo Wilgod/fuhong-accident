@@ -84,8 +84,8 @@ export default class FuHongServiceUserAccidentForm extends React.Component<IFuHo
     console.log("siteCollecitonOrigin",this.siteCollecitonOrigin);
     getCanvasZone();
 
-    sp.setup({ spfxContext: this.props.context });
-    graph.setup({ spfxContext: this.props.context });
+    sp.setup({ spfxContext: this.props.context as any });
+    graph.setup({ spfxContext: this.props.context as any });
 
     this.state = {
       currentUserRole: Role.NoAccessRight,//Role.GENERAL,

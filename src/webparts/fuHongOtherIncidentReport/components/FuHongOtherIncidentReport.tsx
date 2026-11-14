@@ -79,8 +79,8 @@ export default class FuHongOtherIncidentReport extends React.Component<IFuHongOt
     super(props);
     getCanvasZone();
 
-    sp.setup({ spfxContext: this.props.context });
-    graph.setup({ spfxContext: this.props.context });
+    sp.setup({ spfxContext: this.props.context as any });
+    graph.setup({ spfxContext: this.props.context as any });
 
     this.state = {
       currentUserRole:  Role.NoAccessRight,//Role.GENERAL,

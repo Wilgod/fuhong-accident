@@ -35,6 +35,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import * as fontawesome from '@fortawesome/free-solid-svg-icons';
 import StyledDropzone from "../../../components/Dropzone/Dropzone";
 import { attachmentsFilesFormatParser } from '../../../utils/FilesParser';
+import { toPeoplePickerContext } from "../../../utils/PeoplePickerContext";
 export default function OtherIncidentReport({ context, styles, formSubmittedHandler, currentUserRole, formData, isPrintMode, siteCollectionUrl, workflow, print, permissionList }: IOtherIncidentReportProps) {
     const [formStatus, setFormStatus] = useState("");
     const [formStage, setFormStage] = useState("");
@@ -1566,13 +1567,13 @@ export default function OtherIncidentReport({ context, styles, formSubmittedHand
                         <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>姓名</label>
                         <div className="col-12 col-md-4">
                             {/* <PeoplePicker
-                                context={context}
+                                context={toPeoplePickerContext(context)}
                                 titleText=""
                                 showtooltip={false}
                                 personSelectionLimit={1}
                                 ensureUser={true}
-                                isRequired={false}
-                                selectedItems={setReporter}
+                                required={false}
+                                onChange={setReporter}
                                 showHiddenInUI={false}
                                 defaultSelectedUsers={
                                     reporter && [reporter.mail]
