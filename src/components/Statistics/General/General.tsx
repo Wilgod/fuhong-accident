@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import * as moment from 'moment';
-import Chart from "react-google-charts";
+import Chart from "../../Chart/Chart";
 import useServiceLocation from '../../../hooks/useServiceLocation';
 import useGeneralStats from '../../../hooks/useGeneralStats';
 import { getCurrentFinancialYear } from '../../../utils/CaseNumberParser';

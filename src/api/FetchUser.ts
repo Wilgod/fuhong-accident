@@ -149,11 +149,12 @@ export async function getServiceDirectorsByGraph() {
 }
 
 // SPT
-export async function getSeniorPhysiotherapistByGraph(siteCollectionUrl) {
+export async function getSeniorPhysiotherapistByGraph(siteCollectionUrl, jobCodes: string[] = ['SPT']) {
     try {
         const web = Web(siteCollectionUrl);
         const LIST_NAME = "UserInfoAD";
-        const item = await web.lists.getByTitle(LIST_NAME).items.filter("hr_jobcode eq 'SPT'").getAll();
+        const filter = jobCodes.map((code) => `hr_jobcode eq '${code}'`).join(' or ');
+        const item = await web.lists.getByTitle(LIST_NAME).items.filter(filter).getAll();
         return item;
     } catch (err) {
         console.error(err);

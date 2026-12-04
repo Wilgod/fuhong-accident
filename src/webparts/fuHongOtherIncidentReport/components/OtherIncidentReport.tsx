@@ -1134,7 +1134,11 @@ export default function OtherIncidentReport({ context, styles, formSubmittedHand
                             <h5>檔案編號</h5>
                         </div>
                     </div> */}
-
+                    <div className="form-row mb-2">
+                        <div className="col-12 font-weight-bold">
+                            <h5>注意事項</h5>
+                        </div>
+                    </div>
                     <div className="form-row mb-2">
                         {/* 服務單位 */}
                         <label className={`col-12 col-md-2 col-form-label ${styles.fieldTitle} pt-xl-0`}>服務單位</label>

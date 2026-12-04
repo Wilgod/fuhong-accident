@@ -85,7 +85,7 @@ export default function OutsidersAccidentForm({ context, formSubmittedHandler, c
     const [sdInfo, setSDEmail, spSdInfo] = useUserInfo(siteCollectionUrl);
     const [smInfo, setSMEmail, spSmInfo] = useUserInfo(siteCollectionUrl);
     const { departments, setHrDepartment } = useDepartmentMangers(siteCollectionUrl);
-    const [sptList] = useSPT(siteCollectionUrl);
+    const [sptList] = useSPT(siteCollectionUrl, ['SPT', 'RSM']);
     const [familyContactDate, setFamilyContactDate] = useState(null);
     const [selectedPhotoRecordFiles, setSelectedPhotoRecordFiles] = useState([]);
     const [uploadedPhotoRecordFiles, setUploadedPhotoRecordFiles] = useState([]);

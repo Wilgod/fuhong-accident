@@ -4,7 +4,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import * as moment from 'moment';
 import { useServiceUserStats } from '../../../hooks/useServiceUserStats';
-import Chart from "react-google-charts";
+import Chart from "../../Chart/Chart";
 import useServiceLocation from '../../../hooks/useServiceLocation';
 import { useAccidentReportStats } from '../../../hooks/useAccidentReportStats';
 import { getDateFinancialYear } from '../../../utils/DateUtils';

@@ -82,7 +82,7 @@ export default function ServiceUserAccidentForm({ context, currentUserRole, form
     const [serviceUserUnitList, patientServiceUnit, setPatientServiceUnit] = useServiceUnit2(siteCollectionUrl);
     const [serviceUnit, setServiceUnit] = useState("");
     const [serviceLocation, setServiceLocation] = useState("");
-    const [sptList] = useSPT(siteCollectionUrl);
+    const [sptList] = useSPT(siteCollectionUrl, ['SPT', 'RSM']);
     const [insuranceNumber, setInsuranceNumber] = useState("");
     const [injuryFiles, setInjuryFiles] = useState([]);
     const [uploadedInjuryFiles, setUploadedInjuryFiles] = useState([]);
