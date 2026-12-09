@@ -330,7 +330,11 @@ function AllowanceCaseSummary({ context, siteCollectionUrl, permission }: IAllow
         ws['!cols'] = wscols;
         let wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, "Dashboard");
-        const excelBuffer: any = XLSXStyle.write(wb, { bookType: 'xlsx', type: 'buffer' });
+        // webpack 5 has no Buffer polyfill, so write as binary string and convert to ArrayBuffer
+        const wbout: string = XLSXStyle.write(wb, { bookType: 'xlsx', type: 'binary' });
+        const excelBuffer = new ArrayBuffer(wbout.length);
+        const view = new Uint8Array(excelBuffer);
+        for (let i = 0; i < wbout.length; i++) view[i] = wbout.charCodeAt(i) & 0xFF;
         saveAsExcelFile(excelBuffer, "Dashboard");
     }
 
